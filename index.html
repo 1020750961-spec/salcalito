@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salcalito Foods S.A. | Calidad que une tu mesa</title>
+    <style>
+        :root {
+            --primary-green: #76bc43; 
+            --secondary-red: #a52a2a; 
+            --dark-gray: #333;
+            --white: #ffffff;
+            --bg-light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--dark-gray);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        /* --- HEADER Y MENÚ DE NAVEGACIÓN --- */
+        .header-inicio {
+            background: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 4px solid var(--primary-green);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-principal {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            margin: 5px 15px;
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: bold;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-green);
+        }
+
+        /* --- SECCIÓN CARRUSEL (HERO) --- */
+        .hero-carousel {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            border-bottom: 8px solid var(--secondary-red);
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 300%; /* 3 imágenes = 300% */
+            height: 100%;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .carousel-slide {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Capa oscura superpuesta para que se lea bien el texto */
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.82);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .slogan-destacado {
+            font-family: 'Georgia', serif;
+            font-size: 2.5rem;
+            color: var(--secondary-red);
+            margin: 0 0 15px 0;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitulo-hero {
+            font-size: 1.2rem;
+            color: #444;
+            margin: 0 auto 25px auto;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        /* Controles manuales del carrusel */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .carousel-btn:hover { background: rgba(0, 0, 0, 0.7); }
+        .btn-prev { left: 20px; }
+        .btn-next { right: 20px; }
+
+        /* --- TIENDA Y PRODUCTOS --- */
+        .shop-container {
+            padding: 60px 5%;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-green);
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-item {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            overflow: hidden;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .product-info h4 {
+            margin: 0 0 10px 0;
+            color: var(--secondary-red);
+            font-size: 1.3rem;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            min-height: 40px;
+        }
+
+        .btn-add {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover { background: #5ea332; }
+
+        /* --- CARRITO FLOTANTE (DERECHA) --- */
+        .cart-status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--secondary-red);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            z-index: 1001;
+            width: 280px;
+            box-sizing: border-box;
+        }
+
+        .btn-checkout {
+            background: white;
+            color: var(--secondary-red);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-checkout:hover { background: #f4f4f4; }
+
+        /* --- CHATBOT ASISTENTE VIRTUAL (IZQUIERDA) --- */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1001;
+            font-family: sans-serif;
+        }
+
+        .chatbot-toggle {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chatbot-window {
+            display: none;
+            width: 300px;
+            height: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .chatbot-header {
+            background: var(--primary-green);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header span { cursor: pointer; }
+
+        .chatbot-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #f9f9f9;
+        }
+
+        .msg { padding: 8px 12px; border-radius: 12px; max-width: 80%; }
+        .msg.bot { background: #eee; align-self: flex-start; color: #333; }
+        .msg.user { background: var(--primary-green); color: white; align-self: flex-end; }
+
+        .chatbot-options {
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-opt-btn {
+            background: #fff;
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .chat-opt-btn:hover { background: var(--primary-green); color: white; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #222;
+            color: white;
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        .footer-info p { margin: 8px 0; color: #bbb; }
+
+        /* --- RESPONSIVIDAD --- */
+        @media (max-width: 768px) {
+            .slogan-destacado { font-size: 1.8rem; }
+            .subtitulo-hero { font-size: 1rem; }
+            .hero-carousel { height: 380px; }
+            .chatbot-container { bottom: auto; top: 80px; left: 10px; } /* Ajuste móvil */
+            .cart-status { width: calc(100% - 40px); left: 20px; bottom: 10px; }
+            body { padding-bottom: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-inicio">
+        <img src="./logo salcalito.png" alt="Salcalito Foods S.A. Logo" class="logo-principal">
+        <nav id="main-nav">
+            <a href="#inicio" class="nav-link active">INICIO</a>
+            <a href="#tienda" class="nav-link">PRODUCTOS</a>
+            <a href="#contacto" class="nav-link">CONTACTO</a>
+        </nav>
+    </header>
+
+    <section class="hero-carousel" id="inicio">
+        <button class="carousel-btn btn-prev" onclick="moveCarousel(-1)">&#10094;</button>
+        <button class="carousel-btn btn-next" onclick="moveCarousel(1)">&#10095;</button>
+        
+        <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200');">
+                <div class="carousel-overlay">
+                    <h1 class="slogan-destacado">“Calidad que une tu mesa”</h1>
+                    <p class="subtitulo-hero"><strong>Salcalito Foods S.A.</strong>: Especialistas en la distribución de productos alimenticios de alta calidad.</p>
+                    <a href="#tienda" class="btn-add" style="width: auto; padding: 12px 35px; text-decoration: none;">VER PORTAFOLIO</a>
+                </div>
+            </div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1578916171728-46686eac8d58?q=80&w=1200');">
+                <div class="carousel-overlay">
+                    <h1 class="slogan-destacado">Frescura Garantizada</h1>
+                    <p class="subtitulo-hero">Llevamos los mejores cortes cárnicos y productos lácteos directamente a tu negocio u hogar.</p>
+                    <a href="#tienda" class="btn-add" style="width: auto; padding: 12px 35px; text-decoration: none;">COMPRAR AHORA</a>
+                </div>
+            </div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?q=80&w=1200');">
+                <div class="carousel-overlay">
+                    <h1 class="slogan-destacado">Tu Despensa Completa</h1>
+                    <p class="subtitulo-hero">Precios competitivos en aceites, enlatados, café y abarrotes esenciales.</p>
+                    <a href="#tienda" class="btn-add" style="width: auto; padding: 12px 35px; text-decoration: none;">VER OFERTAS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="shop-container" id="tienda">
+        <h2 class="section-title">Nuestra Selección</h2>
+        
+        <div class="product-grid">
+            <div class="product-item">
+                <div class="product-image-container"><img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=500" alt="Cárnicos"></div>
+                <div class="product-info">
+                    <h4>Cárnicos</h4>
+                    <p>Variedad y frescura en cortes seleccionados.</p>
+                    <button class="btn-add" onclick="addToCart('Cárnicos')">Agregar al pedido</button>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-image-container"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=500" alt="Café y Galletas"></div>
+                <div class="product-info">
+                    <h4>Café y Galletas</h4>
+                    <p>El complemento perfecto para tu mesa.</p>
+                    <button class="btn-add" onclick="addToCart('Café y Galletas')">Agregar al pedido</button>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-image-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzEf-dWqszERzrFlhSthOzDCPZR5MCTmIH0g&s" alt="Lácteos"></div>
+                <div class="product-info">
+                    <h4>Lácteos y Jugos</h4>
+                    <p>Productos esenciales con disponibilidad constante.</p>
+                    <button class="btn-add" onclick="addToCart('Lácteos y Jugos')">Agregar al pedido</button>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-image-container"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=500" alt="Aceites"></div>
+                <div class="product-info">
+                    <h4>Aceites y Enlatados</h4>
+                    <p>Calidad y precios competitivos en tu despensa.</p>
+                    <button class="btn-add" onclick="addToCart('Aceites y Enlatados')">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-status" id="cart">
+        <strong>🛒 MI PEDIDO</strong>
+        <hr style="border: 0.5px solid rgba(255,255,255,0.3); margin: 10px 0;">
+        <div id="cart-items" style="font-size: 0.9rem; margin-bottom: 15px; max-height: 100px; overflow-y: auto;">El carrito está vacío.</div>
+        <button class="btn-checkout" onclick="checkoutWhatsApp()">FINALIZAR COMPRA</button>
+    </div>
+
+    <div class="chatbot-container">
+        <button class="chatbot-toggle" id="chatToggle" onclick="toggleChat()">💬 ¿Ayuda?</button>
+        <div class="chatbot-window" id="chatWindow">
+            <div class="chatbot-header">
+                <span>Asistente Salcalito</span>
+                <span onclick="toggleChat()">✖</span>
+            </div>
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="msg bot">¡Hola! Bienvenido a Salcalito Foods S.A. ¿En qué puedo colaborarte hoy?</div>
+            </div>
+            <div class="chatbot-options">
+                <button class="chat-opt-btn" onclick="botResponse('horario')">¿Cuál es el horario?</button>
+                <button class="chat-opt-btn" onclick="botResponse('domicilios')">¿Hacen domicilios?</button>
+                <button class="chat-opt-btn" onclick="botResponse('asesor')">Hablar con asesor</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contacto">
+        <h3>SALCALITO FOODS S.A.</h3>
+        <p>“Calidad que une tu mesa” </p>
+        <div class="footer-info">
+            <p>📍 Calle 187 #65-32 </p>
+            <p>📞 +57 310 3376253 </p>
+            <p>🌐 www.SalcalitoFOODS.com.co </p>
+        </div>
+    </footer>
+
+    <script>
+        /* --- LÓGICA DEL MENÚ INTERACTIVO (ACTIVE LINK) --- */
+        const links = document.querySelectorAll('.nav-link');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-link.active').classList.remove('active');
+                link.classList.add('active');
+            });
+        });
+
+        /* --- LÓGICA DEL CARRUSEL AUTOMÁTICO Y MANUAL --- */
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const track = document.getElementById('carouselTrack');
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentSlide * (100 / totalSlides)}%)`;
+        }
+
+        function moveCarousel(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        // Cambio automático cada 5 segundos
+        setInterval(() => {
+            moveCarousel(1);
+        }, 5000);
+
+
+        /* --- LÓGICA DEL CARRITO DE COMPRAS --- */
+        let cart = {};
+
+        function addToCart(product) {
+            cart[product] = (cart[product] || 0) + 1;
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const keys = Object.keys(cart);
+            if (keys.length === 0) {
+                container.innerHTML = "El carrito está vacío.";
+                return;
+            }
+            container.innerHTML = keys.map(item => `• ${item} (x${cart[item]})`).join('<br>');
+        }
+
+        function checkoutWhatsApp() {
+            const keys = Object.keys(cart);
+            if (keys.length === 0) {
+                alert("El carrito está vacío.");
+                return;
+            }
+            let message = "Hola Salcalito Foods, quiero hacer este pedido:\n\n";
+            keys.forEach(item => message += `- ${item} (x${cart[item]})\n`);
+            window.open(`https://wa.me/573103376253?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+
+        /* --- LÓGICA DEL CHATBOT --- */
+        function toggleChat() {
+            const windowEl = document.getElementById('chatWindow');
+            const toggleEl = document.getElementById('chatToggle');
+            if(windowEl.style.display === 'flex') {
+                windowEl.style.display = 'none';
+                toggleEl.style.display = 'flex';
+            } else {
+                windowEl.style.display = 'flex';
+                toggleEl.style.display = 'none';
+            }
+        }
+
+        function botResponse(tipo) {
+            const box = document.getElementById('chatMessages');
+            let userText = "";
+            let botText = "";
+
+            if (tipo === 'horario') {
+                userText = "¿Cuál es el horario de atención?";
+                botText = "Atendemos de Lunes a Sábado de 7:00 AM a 6:00 PM. ¡Siempre listos para surtir tu mesa!";
+            } else if (tipo === 'domicilios') {
+                userText = "¿Hacen domicilios?";
+                botText = "¡Sí! Despachamos en Bogotá y alrededores. Puedes armar tu pedido en la sección PRODUCTOS y enviarlo por WhatsApp.";
+            } else if (tipo === 'asesor') {
+                userText = "Deseo hablar con un asesor.";
+                botText = "Te estamos redireccionando con un agente humano. También puedes llamarnos al +57 310 3376253.";
+                setTimeout(() => {
+                    window.open('https://wa.me/573103376253?text=Hola,%20necesito%20atención%20personalizada.', '_blank');
+                }, 1500);
+            }
+
+            // Renderizar mensaje de usuario
+            box.innerHTML += `<div class="msg user">${userText}</div>`;
+            
+            // Efecto delay para simular respuesta del bot
+            setTimeout(() => {
+                box.innerHTML += `<div class="msg bot">${botText}</div>`;
+                box.scrollTop = box.scrollHeight; // Auto-scroll hacia abajo
+            }, 500);
+        }
+    </script>
+</body>
+</html>
